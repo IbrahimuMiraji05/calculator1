@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CALCULATOR</title>
+    
+</head>
+<style>
+body {
+  background-color: hwb(0 95% 5%);
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 120vh;
+  margin: 0;
+}
+
+.calculator {
+  background-color: rgb(20, 16, 16);
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.2);
+  width: 240px;
+}
+
+.display {
+  background-color: hsl(156, 38%, 55%);
+  color: rgb(9, 73, 9);
+  font-size: 28px;
+  text-align: right;
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+  height: 50px;
+  overflow: hidden;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+button {
+  padding: 20px;
+  font-size: 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background-color: #e4dde3;
+  transition: background-color 0.2s ease;
+}
+
+button:hover {
+  background-color: #ddd;
+}
+
+button.operator {
+  background-color: #ffcc00;
+}
+
+button.equals {
+  background-color: #4caf50;
+  color: rgb(119, 163, 69);
+}
+
+button.clear {
+  grid-column: span 1;
+  background-color: #f44336;
+  color: white;
+}
+
+</style>
+<body>
+    <div class="calculator">
+        <div class="display" id="display">0</div>
+        <div class="buttons">
+           <button onclick="appendToDisplay('7')">7</button>
+           <button onclick="appendToDisplay('8')">8</button>
+           <button onclick="appendToDisplay('9')">9</button>
+           <button class="operator" onclick="appendToDisplay('/')">/</button>
+
+           <button onclick="appendToDisplay('4')">4</button>
+           <button onclick="appendToDisplay('5')">5</button>
+           <button onclick="appendToDisplay('6')">6</button>
+           <button class="operator" onclick="appendToDisplay('*')">*</button>
+
+           <button onclick="appendToDisplay('1')">1</button>
+           <button onclick="appendToDisplay('2')">2</button>
+           <button onclick="appendToDisplay('3')">3</button>
+           <button class="operator" onclick="appendToDisplay('-')">-</button>
+
+           <button onclick="appendToDisplay('0')">0</button>
+           <button onclick="appendToDisplay('.')">.</button>
+           <button class="equals" onclick="calculateResult()">=</button>
+           <button class="operator" onclick="appendToDisplay('+')">+</button>
+
+           <button class="clear" onclick="clearDisplay()">C</button>
+           <button onclick="appendBrackets()">()</button>
+           <button onclick="appendToDisplay('000')">000</button>
+           <button onclick="deleteLast()">D</button>
+        </div>
+    </div>
+    <script>
+      const display = document.getElementById("display");
+
+      function appendToDisplay(value) {
+        if (display.textContent === '0' || display.textContent === 'Error') {
+          display.textContent = value;
+        } else {
+          display.textContent += value;
+        }
+    }
+
+    function calculateResult() {
+      try {
+        display.textContent = eval(display.textContent);
+      } catch (e) {
+        display.textContent = 'Error';
+      }
+    }
+
+    function clearDisplay() {
+      display.textContent = '0';
+    }
+
+    function deleteLast() {
+      if (display.textContent.length === 1 || display.textContent === 'Error') {
+        display.textContent = '0';
+      } else {
+        display.textContent = display.textContent.slice(0, -1);
+      }
+   }
+
+   let bracketState = true;
+   function appendBrackets() {
+     if (bracketState) {
+       appendToDisplay('(');
+     } else {
+       appendToDisplay(')');
+     }
+     bracketState = !bracketState;
+   }
+  </script>
+    
+</body>
+</html>
